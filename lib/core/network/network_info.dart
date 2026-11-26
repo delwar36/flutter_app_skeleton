@@ -1,0 +1,14 @@
+import 'package:injectable/injectable.dart';
+
+abstract class NetworkInfo {
+  Future<bool> get isConnected;
+}
+
+@LazySingleton(as: NetworkInfo)
+class NetworkInfoImpl implements NetworkInfo {
+  @override
+  Future<bool> get isConnected async {
+    // In production apps, integrate with internet_connection_checker or connectivity_plus.
+    return true;
+  }
+}
